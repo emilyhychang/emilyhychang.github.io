@@ -3,6 +3,13 @@ import { useEffect, useState } from "react";
 import { links, toolGroups } from "../data/portfolio";
 import { ResourceLink, SectionHeader } from "./Shared";
 
+const places = [
+  { label: "Born", place: "Atlanta, Georgia", icon: "🍑" },
+  { label: "Raised", place: "Pleasanton, California", icon: "🌳" },
+  { label: "College", place: "La Jolla, CA", icon: "🌊" },
+  { label: "Study Abroad", place: "London", icon: "💂" },
+];
+
 export function About() {
     const reduced = useReducedMotion();
   return (
@@ -92,6 +99,14 @@ export function About() {
             tool the team could use without knowing Python.
           </p>
           <p>I tend to learn by making things.</p>
+          <dl className="about-places">
+            {places.map(({ label, place, icon }) => (
+              <div key={label}>
+                <dt className="eyebrow"><span aria-hidden="true">{icon}</span> {label}</dt>
+                <dd>{place}</dd>
+              </div>
+            ))}
+          </dl>
           <Currently />
           <InterestsBubble />
         </div>
@@ -228,6 +243,17 @@ export function Background() {
   return (
     <div className="container background-section">
       <ExperienceList />
+      <section className="experience-section" aria-labelledby="upcoming-heading">
+        <div className="detail-heading">
+          <h2 id="upcoming-heading">Upcoming</h2>
+        </div>
+        <div className="experience-row">
+          <span>June to August 2027</span>
+          <h3>Capital One</h3>
+          <span>Business Analyst Intern</span>
+          <span className="experience-description">TBD</span>
+        </div>
+      </section>
     </div>
   );
 }

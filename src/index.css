@@ -2933,6 +2933,23 @@ html {
   }
 }
 
+.about-places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 18px 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.about-places dt span {
+  font-size: 17px;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+.about-places dd {
+  margin: 5px 0 0;
+  font-size: 15px;
+}
+
 .about-copy .currently-section {
   margin-top: 36px;
 }
@@ -3285,15 +3302,15 @@ html {
 
 .projects-page-watermark {
   position: absolute;
-  left: 14%;
-  top: 8%;
-  transform: translate(-50%, -50%);
+  left: 0;
+  top: 38%;
+  translate: 0 -50%;
   z-index: -1;
 
   font-family: Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(110px, 13vw, 240px);
+  font-size: clamp(100px, 11.75vw, 216px);
   line-height: 0.85;
   letter-spacing: -0.04em;
 
@@ -3320,11 +3337,10 @@ html {
     text-align: center;
     white-space: nowrap;
   }
-}
   .projects-page-watermark {
     left: 0;
     top: 76px;
-    transform: none;
+    translate: none;
     width: min(100%, 340px);
     font-size: clamp(72px, 23vw, 96px);
     line-height: 0.78;
@@ -3332,6 +3348,7 @@ html {
     white-space: normal;
     filter: opacity(0.65);
   }
+}
 
   .about-section .section-header > span:first-child {
     top: 0;
